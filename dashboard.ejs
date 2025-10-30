@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Money Tracker</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.7.0/chart.min.js"></script>
+    <style>
+      /* Add chart-box styling */
+      .chart-box {
+        width: 300px;
+        height: 300px;
+        margin: 20px auto;
+      }
+    </style>
+  </head>
+  <body class="bg-black text-white">
+    <%- include('./partials/header') %>
+    <h1 class="mt-20 ml-5 text-3xl">Welcome <%= user.fullname %></h1>
+    <div class="flex justify-between items-center">
+      <div
+        class="ml-5 w-1/3 text-lg border border-slate-900 p-5 flex flex-col gap-7"
+      >
+        <div class="T_income flex justify-between">
+          <div>Total Income:</div>
+          <div class="text-green-400"><%= "₹ " + user.TotalIncome %></div>
+        </div>
+        <div class="T_expense flex justify-between">
+          <div>Total Expenses:</div>
+          <div class="text-red-500 font-semibold">
+            <%= "₹ " + user.TotalExpense %>
+          </div>
+        </div>
+        <div class="C_balance flex justify-between">
+          <div>Current Balance:</div>
+          <% if (user.CurrBal >= 0) { %>
+          <div class="text-yellow-400 font-semibold">
+            <%= "₹ " + user.CurrBal %>
+          </div>
+          <% } else { %>
+          <div class="text-red-500 font-semibold">
+            <%= "₹ " + user.CurrBal %>
+          </div>
+          <% } %>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <canvas id="financeChart"></canvas>
+      </div>
+    </div>
+    <script>
+      const ctx = document.getElementById("financeChart").getContext("2d");
+      new Chart(ctx, {
+        type: "pie",
+        data: {
+          labels: ["Total Income", "Total Expenses", "Current Balance"],
+          datasets: [
+            {
+              data: [
+                "<%= user.TotalIncome %>",
+                "<%= user.TotalExpense %>",
+                "<%= user.CurrBal %>",
+              ],
+              backgroundColor: ["#4ade80", "#ef4444", "#facc15"],
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: {
+              display: false,
+            },
+            title: {
+              display: true,
+              text: "Financial Overview",
+              color: "white",
+              font: {
+                size: 16,
+              },
+            },
+          },
+        },
+      });
+    </script>
+  </body>
+</html>

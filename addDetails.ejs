@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Money Tracker</title>
+    <style>
+      .input-box {
+        width: 61%; /* Adjust the width as needed */
+        padding: 5px;
+        border: 1px solid #ccc;
+        border-radius: 3px;
+        box-sizing: border-box;
+        margin-bottom: 7px;
+        margin-left: 40px;
+        outline: none;
+      }
+      .input-box-select {
+        width: auto; /* Adjust the width as needed */
+        padding: 5px;
+        border: 1px solid #ccc;
+        border-radius: 3px;
+        box-sizing: border-box;
+        margin-bottom: 7px;
+        margin-left: 18px;
+        outline: none;
+      }
+    </style>
+  </head>
+  <body class="bg-black text-white">
+    <%- include('./partials/header') %>
+    <div class="main whitespace-nowrap">
+      <h1 class="text-3xl text-center text-red-50 mt-20">
+        Update Financial Details
+      </h1>
+      <div
+        class="form mt-5 p-5 border border-zinc-800 flex flex-col items-center justify-center gap-7"
+      >
+        <form
+          autocomplete="off"
+          action="/myAccount/updateFinance"
+          method="post"
+          class="text-black text-xl"
+          id="myForm"
+          onsubmit="return validateForm()"
+        >
+          <div class="flex items-center justify-between w-full">
+            <label class="text-white" for="professiontype:"
+              >Profession Type:</label
+            >
+            <select
+              name="professiontype"
+              id="professiontype"
+              class="input-box-select"
+              required
+            >
+              <option value="">Select</option>
+              <option value="Student">Student</option>
+              <option value="Engineering">Engineering</option>
+              <option value="Medicine ">Medicine</option>
+              <option value="Law">Law</option>
+              <option value="Teaching & Education ">
+                Teaching & Education
+              </option>
+              <option value="Finance & Banking">Finance & Banking</option>
+              <option value="Business & Management">
+                Business & Management
+              </option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="flex items-center justify-between w-full">
+            <label class="text-white" for="designation">Designation:</label>
+            <input
+              class="input-box"
+              type="text"
+              placeholder="Designation"
+              name="designation"
+              id="designation"
+              required
+            />
+          </div>
+          <div class="flex items-center justify-between w-full">
+            <label class="text-white" for="workingat">Working At:</label>
+            <input
+              class="input-box"
+              type="text"
+              placeholder="Working at"
+              name="workingat"
+              id="workingat"
+              required
+            />
+          </div>
+          <div class="flex items-center justify-between w-full">
+            <label class="text-white" for="salary">Total Income:</label>
+            <input
+              class="input-box"
+              type="number"
+              placeholder="Income"
+              name="totalsalary"
+              id="salary"
+            />
+          </div>
+          <div class="flex items-center justify-center">
+            <button
+              type="submit"
+              class="bg-green-400 hover:bg-green-700 text-white font-bold py-2 px-4 mt-5 rounded"
+            >
+              Submit
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+  <script>
+    // amount > 0 check
+    function validateForm() {
+      var amountInput = document.getElementById("salary");
+      var amount = amountInput.value;
+      if (amount < 0) {
+        alert("Transaction amount cannot be negative.");
+        amountInput.focus();
+        return false;
+      }
+    }
+  </script>
+</html>

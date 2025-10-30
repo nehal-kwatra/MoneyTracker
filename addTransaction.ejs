@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Money Tracker</title>
+  </head>
+  <style>
+    .input-box {
+      width: 70%; /* Adjust the width as needed */
+      padding: 5px;
+      border: 1px solid #ccc;
+      border-radius: 3px;
+      box-sizing: border-box;
+      margin-bottom: 7px;
+      margin-left: 7px;
+      outline: none;
+    }
+
+    /* Flash message styles */
+    .flash-message {
+      padding: 10px 20px;
+      border-radius: 5px;
+      margin-bottom: 20px;
+      font-weight: bold;
+      text-align: center;
+      transition: opacity 0.5s ease-in-out;
+    }
+    .flash-message.error {
+      background-color: #ffebee;
+      color: #c62828;
+      border: 1px solid #ef9a9a;
+    }
+    .flash-message.success {
+      background-color: #e8f5e9;
+      color: #2e7d32;
+      border: 1px solid #a5d6a7;
+    }
+    /* Optional: Add animation */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+    .flash-message {
+      animation: fadeIn 0.5s ease-in;
+    }
+  </style>
+  <body class="bg-black text-white">
+    <%- include('./partials/header') %>
+
+    <div class="main">
+      <h1 class="text-3xl text-center text-red-50 mt-20">Add Transaction</h1>
+
+      <!-- Display flash messages -->
+      <% if (errorMessage && errorMessage.length > 0) { %>
+      <div class="flash-message error"><%= errorMessage %></div>
+      <% } %> <% if (successMessage && successMessage.length > 0) { %>
+      <div class="flash-message success"><%= successMessage %></div>
+      <% } %>
+
+      <div
+        class="form mt-5 p-5 border border-zinc-800 flex flex-col items-center justify-center gap-7"
+      >
+        <form
+          autocomplete="off"
+          action="/transactions/addTransaction"
+          method="post"
+          class="text-black text-xl"
+          id="myForm"
+          onsubmit="return validateForm()"
+        >
+          <div class="flex items-center justify-between w-full">
+            <label class="text-white" for="date">Date:</label>
+            <input
+              class="input-box"
+              type="date"
+              placeholder="Date"
+              name="date"
+              id="Date"
+              required
+            />
+          </div>
+          <div class="flex items-center justify-between w-full">
+            <label class="text-white" for="Txn_amount">Amount:</label>
+            <input
+              class="input-box"
+              type="number"
+              placeholder="Transaction Amount"
+              name="Txn_amount"
+              id="Txn_amount"
+              required
+            />
+          </div>
+          <div class="flex items-center justify-between w-full">
+            <label class="text-white" for="category">Category:</label>
+            <select name="category" id="category" class="input-box" required>
+              <option value="">Select</option>
+              <option value="Food">Food</option>
+              <option value="Transport">Transport</option>
+              <option value="Medical">Medical</option>
+              <option value="Rent">Rent</option>
+              <option value="Education">Education</option>
+              <option value="Personal">Personal</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="flex items-center justify-between w-full">
+            <label class="text-white" for="description">Description:</label>
+            <input
+              class="input-box"
+              type="text"
+              placeholder="Description"
+              name="description"
+              id="description"
+            />
+          </div>
+          <div class="flex items-center justify-center">
+            <button
+              type="submit"
+              class="bg-green-400 hover:bg-green-700 text-white font-bold py-2 px-4 mt-5 rounded"
+            >
+              Submit
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+  <script>
+    const today = new Date();
+    const formattedDate = today.toISOString().slice(0, 10);
+    document.getElementById("Date").value = formattedDate;
+  </script>
+</html>

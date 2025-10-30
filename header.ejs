@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      ::-webkit-scrollbar {
+        width: 5px; /* Adjust the width as needed */
+        background-color: black;
+      }
+      ::-webkit-scrollbar-thumb {
+        background-color: rgb(231, 241, 254);
+        border-radius: 3px; /* Adjust the border radius as needed */
+      }
+    </style>
+  </head>
+
+  <body class="font-['helvetica_now_display']">
+    <% var loggedin = typeof loggedin !== "undefined" ? loggedin : true %> <% if
+    (loggedin) { %>
+    <nav
+      class="w-full flex justify-between px-5 py-3 bg-blue-400 fixed top-0 z-10"
+    >
+      <h3 class="text-xl">Money Tracker</h3>
+      <div class="flex gap-5">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/addTransaction">Add Transaction</a>
+        <a href="/viewTransaction">View Transactions</a>
+        <a href="/myAccount">My Account</a>
+        <a class="text-red-500 font-semibold" href="/users/logout">Logout</a>
+      </div>
+      <% } %>
+    </nav>
+  </body>
+</html>
